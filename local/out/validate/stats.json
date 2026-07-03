@@ -1,0 +1,103 @@
+{
+  "location": "/Users/danielbeach/code/exampleMicroVMs/sample_data",
+  "file_count": 2,
+  "total_bytes": 285,
+  "total_rows": 8,
+  "duplicate_rows": 1,
+  "unique_rows": 7,
+  "union_columns": [
+    "customer_id",
+    "event_date",
+    "amount",
+    "category"
+  ],
+  "schema_drift": [
+    {
+      "file": "part-002.csv",
+      "missing": [
+        "category"
+      ],
+      "extra": []
+    }
+  ],
+  "column_profiles": [
+    {
+      "name": "customer_id",
+      "dtype": "String",
+      "null_count": 0,
+      "null_rate": 0.0,
+      "distinct": 3
+    },
+    {
+      "name": "event_date",
+      "dtype": "String",
+      "null_count": 0,
+      "null_rate": 0.0,
+      "distinct": 6
+    },
+    {
+      "name": "amount",
+      "dtype": "Float64",
+      "null_count": 1,
+      "null_rate": 0.125,
+      "distinct": 7,
+      "min": 12.25,
+      "max": 999.99,
+      "mean": 228.2629
+    },
+    {
+      "name": "category",
+      "dtype": "String",
+      "null_count": 3,
+      "null_rate": 0.375,
+      "distinct": 4
+    }
+  ],
+  "date_span": {
+    "column": "event_date",
+    "min": "2026-06-01 00:00:00",
+    "max": "2026-06-06 00:00:00"
+  },
+  "per_customer": {
+    "column": "customer_id",
+    "distinct_customers": 3,
+    "top": [
+      {
+        "customer_id": "C002",
+        "rows": 3
+      },
+      {
+        "customer_id": "C001",
+        "rows": 3
+      },
+      {
+        "customer_id": "C003",
+        "rows": 2
+      }
+    ]
+  },
+  "per_file": [
+    {
+      "name": "part-001.csv",
+      "size_bytes": 193,
+      "rows": 5,
+      "columns": [
+        "customer_id",
+        "event_date",
+        "amount",
+        "category"
+      ]
+    },
+    {
+      "name": "part-002.csv",
+      "size_bytes": 92,
+      "rows": 3,
+      "columns": [
+        "customer_id",
+        "event_date",
+        "amount"
+      ]
+    }
+  ],
+  "consolidated_parquet": "local/out/validate/dump.parquet"
+}

@@ -1,0 +1,17 @@
+[project]
+name = "examplemicrovms"
+version = "0.1.0"
+description = "AWS Lambda MicroVM example: automated customer data-dump processing + dump-wide reporting"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.34",
+    "polars>=1.17",
+    "boto3>=1.35",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28",  # FastAPI TestClient for local smoke tests
+]

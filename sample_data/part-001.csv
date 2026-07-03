@@ -1,0 +1,6 @@
+customer_id,event_date,amount,category
+C001,2026-06-01,120.50,groceries
+C001,2026-06-02,45.00,fuel
+C002,2026-06-01,999.99,electronics
+C002,2026-06-03,12.25,groceries
+C001,2026-06-02,45.00,fuel

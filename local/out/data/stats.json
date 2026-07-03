@@ -1,0 +1,147 @@
+{
+  "location": "local/data",
+  "file_count": 3,
+  "total_bytes": 37563,
+  "total_rows": 1215,
+  "duplicate_rows": 15,
+  "unique_rows": 1200,
+  "union_columns": [
+    "customer_id",
+    "event_date",
+    "amount",
+    "category",
+    "channel"
+  ],
+  "schema_drift": [
+    {
+      "file": "part-001.csv",
+      "missing": [
+        "channel"
+      ],
+      "extra": []
+    },
+    {
+      "file": "part-002.csv",
+      "missing": [
+        "category",
+        "channel"
+      ],
+      "extra": []
+    }
+  ],
+  "column_profiles": [
+    {
+      "name": "customer_id",
+      "dtype": "String",
+      "null_count": 0,
+      "null_rate": 0.0,
+      "distinct": 7
+    },
+    {
+      "name": "event_date",
+      "dtype": "String",
+      "null_count": 0,
+      "null_rate": 0.0,
+      "distinct": 30
+    },
+    {
+      "name": "amount",
+      "dtype": "Float64",
+      "null_count": 0,
+      "null_rate": 0.0,
+      "distinct": 1192,
+      "min": 5.67,
+      "max": 998.98,
+      "mean": 508.4199
+    },
+    {
+      "name": "category",
+      "dtype": "String",
+      "null_count": 400,
+      "null_rate": 0.3292,
+      "distinct": 6
+    },
+    {
+      "name": "channel",
+      "dtype": "String",
+      "null_count": 915,
+      "null_rate": 0.7531,
+      "distinct": 4
+    }
+  ],
+  "date_span": {
+    "column": "event_date",
+    "min": "2026-06-01 00:00:00",
+    "max": "2026-06-30 00:00:00"
+  },
+  "per_customer": {
+    "column": "customer_id",
+    "distinct_customers": 7,
+    "top": [
+      {
+        "customer_id": "C005",
+        "rows": 180
+      },
+      {
+        "customer_id": "C004",
+        "rows": 178
+      },
+      {
+        "customer_id": "C007",
+        "rows": 175
+      },
+      {
+        "customer_id": "C006",
+        "rows": 174
+      },
+      {
+        "customer_id": "C003",
+        "rows": 172
+      },
+      {
+        "customer_id": "C001",
+        "rows": 170
+      },
+      {
+        "customer_id": "C002",
+        "rows": 166
+      }
+    ]
+  },
+  "per_file": [
+    {
+      "name": "part-001.csv",
+      "size_bytes": 16633,
+      "rows": 515,
+      "columns": [
+        "customer_id",
+        "event_date",
+        "amount",
+        "category"
+      ]
+    },
+    {
+      "name": "part-002.csv",
+      "size_bytes": 9603,
+      "rows": 400,
+      "columns": [
+        "customer_id",
+        "event_date",
+        "amount"
+      ]
+    },
+    {
+      "name": "part-003.csv",
+      "size_bytes": 11327,
+      "rows": 300,
+      "columns": [
+        "customer_id",
+        "event_date",
+        "amount",
+        "category",
+        "channel"
+      ]
+    }
+  ],
+  "consolidated_parquet": "local/out/data/dump.parquet"
+}
